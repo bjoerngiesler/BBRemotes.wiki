@@ -2,11 +2,11 @@ This page introduces a couple of concepts that it helps to be familiar with. `Li
 
 ## Nomenclature
 
-* *Node:* A participant (willing or not) in the BBRemotes network.
-* *Protocol:* A software abstraction for a specific communication stack. Central to BBRemotes. One node can only have one Protocol abstracting each communication stack, although it can run several Protocols at the same time. Eg you can only have one Monaco/XBee protocol active at any time, but you can have an additional Monaco/ESPnow protocol and a DroidDepot/BLE protocol running at the same time.
-* *Transmitter:* Short for "control transmitter". A software abstraction for something that gets programmatically filled with control values, then sends them via a Protocol on to one or more receivers.
-* *Receiver:* Short for "control receiver". A software abstraction for something that receives data from the network, then unpacks it and passes it on to the surrounding software as control values.
-* *Monaco Protocol:* The packet protocol the BBRemotes library can run over different communication stacks.
+* **Node:** A participant (willing or not) in the BBRemotes network.
+* **Protocol:** A software abstraction for a specific communication stack. Central to BBRemotes. One node can only have one Protocol abstracting each communication stack, although it can run several Protocols at the same time. Eg you can only have one Monaco/XBee protocol active at any time, but you can have an additional Monaco/ESPnow protocol and a DroidDepot/BLE protocol running at the same time.
+* **Transmitter:** Short for "control transmitter". A software abstraction for something that gets programmatically filled with control values, then sends them via a Protocol on to one or more receivers.
+* **Receiver:** Short for "control receiver". A software abstraction for something that receives data from the network, then unpacks it and passes it on to the surrounding software as control values.
+* **Monaco Protocol:** The packet protocol the BBRemotes library can run over different communication stacks.
 
 ## Collaborating Classes
 

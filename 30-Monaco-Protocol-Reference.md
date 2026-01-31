@@ -13,6 +13,9 @@ An 8-bit number that gives some detail about the station we are looking at: Is i
 
 The combination Builder/Station ID should be precise enough to identify any droid at a convention good enough so that remaining clashes can be understood and solved easily.
 
+## Pairing Secret:
+An additional 32-bit safety mechanism that you can set in the code if desired. If the pairing secret does not match, pairing packets will be ignored.
+
 # Pairing
 ## Discovery
 * **Configurator** sends `PACKET_TYPE_PAIRING/PAIRING_DISCOVERY_BROADCAST` via the protocol's broadcast mechanism. See [packet descriptions](https://github.com/bjoerngiesler/BBRemotes/wiki/31-Packet-Descriptions).
@@ -24,7 +27,19 @@ The combination Builder/Station ID should be precise enough to identify any droi
 
 ## Initial Pairing
 * From the menu, user selects **Node** to be paired with.
-* **Configurator** sends `PACKET_TYPE_PAIRING/PAIRING_REQUEST` to the **Node**.
-
+* **Configurator** sends `PACKET_TYPE_PAIRING/PAIRING_REQUEST` to the **Node** using the protocol's unicast mechanism.
+* **Node**:
+  * replies with a `PACKET_TYPE_PAIRING/PAIRING_REPLY` to the **Configurator** using the protocol's unicast mechanism. The reply's result flag is set to
+    * `PAIRING_REPLY_OK` if everything went OK,
+    * `PAIRING_REPLY_INVALID_SECRET` if the packet's pairing secret doesn't match the protocol's,
+    * `PAIRING_REPLY_INVALID_ARGUMENT` if the packet specifies pairing as neither configurator, transmitter or receiver,
+    * `PAIRING_REPLY_ALREADY_PAIRED` if the **Node** is already paired to the configurator,
+    * `PAIRING_REPLY_OTHER_ERROR` in other unspecified error cases.
+  * If everything went OK, it adds **Configurator** to the `pairedNodes` array.
+* **Configurator**:
+  * waits until timeout; if no reply packet received, returns error. 
+  * If reply packet received,
+    * if the reply's result field is not `PAIRING_REPLY_OK`, the packet is ignored,
+    * otherwise, the **Node** is added to the `pairedNodes` array.
 
 ## Re-Pairing after Startup
